@@ -26,6 +26,9 @@ public class User extends BaseEntity {
     @Column(name = "role_id")
     private Long roleId;
 
+    @Column(name = "manager_id")
+    private Long managerId;
+
     @Column(name = "username", nullable = false, unique = true, length = 50)
     private String username;
 
@@ -43,6 +46,21 @@ public class User extends BaseEntity {
 
     @Column(name = "avatar_url", length = 255)
     private String avatarUrl;
+
+    @Column(name = "job_title", length = 150)
+    private String jobTitle;
+
+    @Column(name = "team_name", length = 100)
+    private String teamName;
+
+    @Column(name = "employment_type", length = 30)
+    private String employmentType;
+
+    @Column(name = "responsibilities", columnDefinition = "TEXT")
+    private String responsibilities;
+
+    @Column(name = "coordination", length = 255)
+    private String coordination;
 
     @Column(name = "last_login_at")
     private Instant lastLoginAt;

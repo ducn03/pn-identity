@@ -1,5 +1,6 @@
 package com.premiernuts.identity.features.role.service.impl;
 
+import com.premiernuts.identity.core.enums.EStatus;
 import com.premiernuts.identity.core.exception.ErrorCodes;
 import com.premiernuts.identity.core.exception.PnException;
 import com.premiernuts.identity.core.security.UserContext;
@@ -51,7 +52,10 @@ public class RoleServiceImpl implements RoleService {
 
         List<Role> list = null;
         if (actorLevel != null) {
-            list = roleRepository.findAllByLevelGreaterThanEqual(actorLevel);
+            list = roleRepository.findAllByLevelGreaterThanEqualAndStatusOrderByLevelAscIdAsc(
+                    actorLevel,
+                    EStatus.ACTIVE.name()
+            );
         }
 
         if (list == null || list.isEmpty()) {

@@ -12,5 +12,9 @@ public interface DepartmentRepository extends JpaRepository<Department, Long> {
 
     List<Department> findAllByCompanyId(Long companyId);
 
+    List<Department> findAllByCompanyIdAndStatusOrderByIdAsc(Long companyId, String status);
+
+    List<Department> findAllByStatusOrderByIdAsc(String status);
+
     Optional<Department> findByCompanyIdAndCode(Long companyId, String code);
 }

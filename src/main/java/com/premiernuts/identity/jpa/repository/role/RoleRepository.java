@@ -15,4 +15,6 @@ public interface RoleRepository extends JpaRepository<Role, Long> {
     List<Role> findAllByIdIn(List<Long> ids);
 
     List<Role> findAllByLevelGreaterThanEqual(Integer level);
+
+    List<Role> findAllByLevelGreaterThanEqualAndStatusOrderByLevelAscIdAsc(Integer level, String status);
 }

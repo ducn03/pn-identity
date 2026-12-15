@@ -16,7 +16,7 @@ public class CompanyValidator {
             throw new PnException(ErrorCodes.UNAUTHORIZED.TOKEN_INVALID);
         }
 
-        if (!principal.hasPermission(EPermission.Names.BRANCH_MANAGE)) {
+        if (!principal.hasPermission(EPermission.Names.COMPANY_MANAGE)) {
             throw new PnException(ErrorCodes.FORBIDDEN.ACCESS_DENIED);
         }
 

@@ -10,6 +10,7 @@ import java.util.List;
 public class UserDetailContext {
 
     private String departmentName;
+    private String managerName;
     private Long primaryRoleId;
     private String primaryRoleCode;
     private String primaryRoleName;
@@ -20,6 +21,7 @@ public class UserDetailContext {
 
     public static UserDetailContext of(
             String departmentName,
+            String managerName,
             Long primaryRoleId,
             String primaryRoleCode,
             String primaryRoleName,
@@ -30,6 +32,7 @@ public class UserDetailContext {
     ) {
         UserDetailContext ctx = new UserDetailContext();
         ctx.departmentName = departmentName;
+        ctx.managerName = managerName;
         ctx.primaryRoleId = primaryRoleId;
         ctx.primaryRoleCode = primaryRoleCode;
         ctx.primaryRoleName = primaryRoleName;

@@ -11,6 +11,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -25,6 +26,8 @@ public interface UserRepository extends JpaRepository<User, Long>, JpaSpecificat
     boolean existsByEmail(String email);
 
     Page<User> findAllByCompanyId(Long companyId, Pageable pageable);
+
+    List<User> findAllByCompanyIdAndStatusOrderByIdAsc(Long companyId, String status);
 
     @Query("SELECT r.level FROM User u, Role r WHERE u.id = :userId AND u.roleId = r.id")
     Optional<Integer> findRoleLevelByUserId(@Param("userId") Long userId);

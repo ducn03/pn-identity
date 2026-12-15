@@ -103,6 +103,21 @@ public class UserServiceImpl implements UserService {
             }
         }
 
+        // 2B. Tối ưu batch fetch managers
+        List<Long> managerIds = page.getContent().stream()
+                .map(User::getManagerId)
+                .filter(id -> id != null && id > 0)
+                .distinct()
+                .toList();
+
+        Map<Long, String> managerNameMap = new HashMap<>();
+        if (!managerIds.isEmpty()) {
+            List<User> managers = userRepository.findAllById(managerIds);
+            for (User m : managers) {
+                managerNameMap.put(m.getId(), m.getFullName());
+            }
+        }
+
         // 3. Tối ưu batch fetch user permissions từ T_USER_PERMISSION
         List<Long> userIds = page.getContent().stream().map(User::getId).toList();
         List<UserPermission> allUserPerms = userPermissionRepository.findAllByUserIdIn(userIds);
@@ -142,6 +157,11 @@ public class UserServiceImpl implements UserService {
                 deptName = deptNameMap.get(user.getDepartmentId());
             }
 
+            String managerName = null;
+            if (user.getManagerId() != null) {
+                managerName = managerNameMap.get(user.getManagerId());
+            }
+
             List<UserPermission> uPerms = userPermMap.getOrDefault(user.getId(), Collections.emptyList());
             List<Long> uPermIds = new ArrayList<>();
             List<String> uPermCodes = new ArrayList<>();
@@ -154,6 +174,7 @@ public class UserServiceImpl implements UserService {
 
             UserDetailContext ctx = UserDetailContext.of(
                     deptName,
+                    managerName,
                     primaryRoleId,
                     primaryRoleCode,
                     primaryRoleName,
@@ -185,6 +206,14 @@ public class UserServiceImpl implements UserService {
             Optional<Department> deptOpt = departmentRepository.findById(user.getDepartmentId());
             if (deptOpt.isPresent()) {
                 deptName = deptOpt.get().getName();
+            }
+        }
+
+        String managerName = null;
+        if (user.getManagerId() != null) {
+            Optional<User> managerOpt = userRepository.findById(user.getManagerId());
+            if (managerOpt.isPresent()) {
+                managerName = managerOpt.get().getFullName();
             }
         }
 
@@ -231,6 +260,7 @@ public class UserServiceImpl implements UserService {
 
         UserDetailContext ctx = UserDetailContext.of(
                 deptName,
+                managerName,
                 primaryRoleId,
                 primaryRoleCode,
                 primaryRoleName,

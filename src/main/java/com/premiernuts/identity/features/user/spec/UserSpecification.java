@@ -40,7 +40,9 @@ public final class UserSpecification {
                 Predicate pFullName = cb.like(cb.lower(root.get("fullName")), pattern);
                 Predicate pEmail = cb.like(cb.lower(root.get("email")), pattern);
                 Predicate pPhone = cb.like(cb.lower(root.get("phone")), pattern);
-                predicates.add(cb.or(pUsername, pFullName, pEmail, pPhone));
+                Predicate pJobTitle = cb.like(cb.lower(root.get("jobTitle")), pattern);
+                Predicate pTeamName = cb.like(cb.lower(root.get("teamName")), pattern);
+                predicates.add(cb.or(pUsername, pFullName, pEmail, pPhone, pJobTitle, pTeamName));
             }
 
             return cb.and(predicates.toArray(new Predicate[0]));

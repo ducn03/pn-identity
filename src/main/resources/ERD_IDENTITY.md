@@ -4,8 +4,9 @@
 Mô hình tổ chức xuất phát từ cấp cao nhất là Doanh nghiệp/Công ty đi xuống:
 ```
 M_COMPANY (Công ty: Premier Nuts)
-   ├── M_DEPARTMENT (Phòng ban: BGD, Kho Vận, Sản Xuất, Kế Toán, QC)
-   │      └── T_USER (Nhân viên / Người dùng)
+   ├── M_DEPARTMENT (Phòng ban: BGD, KETOAN, MARKETING, OPERATIONS, TECHNOLOGY)
+   │      └── T_USER (Nhân viên / Người dùng + cây báo cáo manager_id)
+   ├── M_COMPANY_RESOURCE (Liên kết công việc phòng ban & Kênh thương hiệu)
    └── M_ROLE (Vai trò / Quyền hạn trong doanh nghiệp)
 ```
 
@@ -28,11 +29,34 @@ erDiagram
         bigint id PK "Tự sinh (BIGSERIAL)"
         varchar code UK "PREMIER_NUTS"
         varchar name "Tên công ty"
+        varchar slogan "Khẩu hiệu thương hiệu"
+        varchar branch_name "Tên chi nhánh"
         varchar tax_code "Mã số thuế"
         varchar email
         varchar phone
         varchar address
         varchar website
+        text description "Câu chuyện thương hiệu"
+        text vision "Tầm nhìn"
+        text mission "Sứ mệnh"
+        text core_values "Giá trị cốt lõi"
+        varchar status "ACTIVE, INACTIVE"
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    M_COMPANY_RESOURCE {
+        bigint id PK "Tự sinh (BIGSERIAL)"
+        bigint company_id "FK logic M_COMPANY.id"
+        bigint department_id "FK logic M_DEPARTMENT.id"
+        varchar category "WORKSPACE, CHANNEL"
+        varchar code UK "DRIVE_DESIGN, CHANNEL_SHOPEE..."
+        varchar name "Tên tài nguyên / kênh"
+        varchar description
+        varchar owner_name "Người phụ trách"
+        varchar url "Đường dẫn truy cập"
+        varchar note
+        int display_order
         varchar status "ACTIVE, INACTIVE"
         timestamptz created_at
         timestamptz updated_at
@@ -41,7 +65,7 @@ erDiagram
     M_DEPARTMENT {
         bigint id PK "Tự sinh (BIGSERIAL)"
         bigint company_id "FK logic M_COMPANY.id"
-        varchar code "BGD, KHO, SANXUAT, KETOAN, QC"
+        varchar code "BGD, KETOAN, MARKETING, OPERATIONS, TECHNOLOGY"
         varchar name "Tên phòng ban"
         varchar description
         varchar status "ACTIVE, INACTIVE"
@@ -76,12 +100,18 @@ erDiagram
         bigint company_id "FK logic M_COMPANY.id"
         bigint department_id "FK logic M_DEPARTMENT.id"
         bigint role_id "FK logic M_ROLE.id (Chức danh / Template)"
+        bigint manager_id "FK logic T_USER.id (Quản lý trực tiếp)"
         varchar username UK
         varchar password_hash
         varchar full_name
         varchar email UK
         varchar phone
         varchar avatar_url
+        varchar job_title "Chức vụ chi tiết"
+        varchar team_name "Nhóm / Team"
+        varchar employment_type "FULL_TIME, PART_TIME, INTERN, SYSTEM"
+        text responsibilities "Việc chính"
+        varchar coordination "Phối hợp liên phòng ban"
         timestamptz last_login_at
         varchar status "ACTIVE, INACTIVE, LOCKED"
         timestamptz created_at
@@ -127,8 +157,10 @@ erDiagram
     }
 
     M_COMPANY ||--o{ M_DEPARTMENT : "quản lý phòng ban"
+    M_COMPANY ||--o{ M_COMPANY_RESOURCE : "quản lý tài nguyên & kênh"
     M_COMPANY ||--o{ T_USER : "quản lý nhân viên"
     M_DEPARTMENT ||--o{ T_USER : "chứa nhân viên"
+    T_USER ||--o{ T_USER : "báo cáo trực tiếp (manager_id)"
     M_ROLE ||--o{ T_USER : "chức danh / template vai trò"
     T_USER ||--o{ T_USER_PERMISSION : "sở hữu quyền hạn trực tiếp"
     M_PERMISSION ||--o{ T_USER_PERMISSION : "gán trực tiếp cho nhân viên"

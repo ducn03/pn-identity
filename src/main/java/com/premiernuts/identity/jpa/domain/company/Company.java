@@ -19,6 +19,12 @@ public class Company extends BaseEntity {
     @Column(name = "name", nullable = false, length = 150)
     private String name;
 
+    @Column(name = "slogan", length = 255)
+    private String slogan;
+
+    @Column(name = "branch_name", length = 100)
+    private String branchName;
+
     @Column(name = "tax_code", length = 50)
     private String taxCode;
 
@@ -33,4 +39,16 @@ public class Company extends BaseEntity {
 
     @Column(name = "website", length = 100)
     private String website;
+
+    @Column(name = "description", columnDefinition = "TEXT")
+    private String description;
+
+    @Column(name = "vision", columnDefinition = "TEXT")
+    private String vision;
+
+    @Column(name = "mission", columnDefinition = "TEXT")
+    private String mission;
+
+    @Column(name = "core_values", columnDefinition = "TEXT")
+    private String coreValues;
 }

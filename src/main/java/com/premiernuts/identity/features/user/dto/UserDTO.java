@@ -14,11 +14,18 @@ public class UserDTO {
     private Long companyId;
     private Long departmentId;
     private String departmentName;
+    private Long managerId;
+    private String managerName;
     private String username;
     private String fullName;
     private String email;
     private String phone;
     private String avatarUrl;
+    private String jobTitle;
+    private String teamName;
+    private String employmentType;
+    private String responsibilities;
+    private String coordination;
     private String status;
     private Instant lastLoginAt;
     private Instant createdAt;

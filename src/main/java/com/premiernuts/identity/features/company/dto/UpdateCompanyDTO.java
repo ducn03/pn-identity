@@ -1,6 +1,5 @@
 package com.premiernuts.identity.features.company.dto;
 
-import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -8,12 +7,16 @@ import lombok.Setter;
 @Setter
 public class UpdateCompanyDTO {
 
-    @NotBlank(message = "Tên công ty không được để trống")
     private String name;
-
+    private String slogan;
+    private String branchName;
     private String taxCode;
     private String email;
     private String phone;
     private String address;
     private String website;
+    private String description;
+    private String vision;
+    private String mission;
+    private String coreValues;
 }

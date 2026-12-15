@@ -41,7 +41,23 @@ public enum EPermission {
 
     // Phân hệ Hồ Sơ Pháp Nhân & Doanh Nghiệp (COMPANY)
     COMPANY_VIEW,
-    COMPANY_MANAGE;
+    COMPANY_MANAGE,
+
+    // Phân hệ Quản Trị Nhân Sự (HRM)
+    HRM_VIEW,
+    HRM_MANAGE,
+
+    // Phân hệ Marketing & Thiết Kế (MARKETING)
+    MARKETING_VIEW,
+    MARKETING_MANAGE,
+
+    // Phân hệ Thương Mại Điện Tử (ECOMMERCE)
+    ECOMMERCE_VIEW,
+    ECOMMERCE_MANAGE,
+
+    // Phân hệ Thu Mua & Nhà Cung Cấp (PROCUREMENT)
+    PROCUREMENT_VIEW,
+    PROCUREMENT_MANAGE;
 
     private static final Set<String> SYSTEM_PERMISSIONS = Set.of(
             Names.DASHBOARD_VIEW,
@@ -91,5 +107,17 @@ public enum EPermission {
 
         public static final String COMPANY_VIEW = "COMPANY_VIEW";
         public static final String COMPANY_MANAGE = "COMPANY_MANAGE";
+
+        public static final String HRM_VIEW = "HRM_VIEW";
+        public static final String HRM_MANAGE = "HRM_MANAGE";
+
+        public static final String MARKETING_VIEW = "MARKETING_VIEW";
+        public static final String MARKETING_MANAGE = "MARKETING_MANAGE";
+
+        public static final String ECOMMERCE_VIEW = "ECOMMERCE_VIEW";
+        public static final String ECOMMERCE_MANAGE = "ECOMMERCE_MANAGE";
+
+        public static final String PROCUREMENT_VIEW = "PROCUREMENT_VIEW";
+        public static final String PROCUREMENT_MANAGE = "PROCUREMENT_MANAGE";
     }
 }
