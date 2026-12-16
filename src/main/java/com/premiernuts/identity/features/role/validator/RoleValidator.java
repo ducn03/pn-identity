@@ -4,11 +4,8 @@ import com.premiernuts.identity.core.enums.EPermission;
 import com.premiernuts.identity.core.exception.ErrorCodes;
 import com.premiernuts.identity.core.exception.PnException;
 import com.premiernuts.identity.core.security.UserPrincipal;
-import com.premiernuts.identity.jpa.domain.role.Permission;
 import com.premiernuts.identity.jpa.domain.role.Role;
 import org.springframework.stereotype.Component;
-
-import java.util.List;
 
 @Component
 public class RoleValidator {
@@ -16,8 +13,7 @@ public class RoleValidator {
     public void validateRolePermissionUpdate(
             UserPrincipal principal,
             Role targetRole,
-            Integer actorRoleLevel,
-            List<Permission> permissionsToAssign
+            Integer actorRoleLevel
     ) {
         if (principal == null) {
             throw new PnException(ErrorCodes.UNAUTHORIZED.TOKEN_INVALID);

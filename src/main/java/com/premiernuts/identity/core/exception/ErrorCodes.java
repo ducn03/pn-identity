@@ -6,7 +6,6 @@ public interface ErrorCodes {
         String BAD_REQUEST = "40000001";
         String INTERNAL_SERVER_ERROR = "50000001";
         String NOT_FOUND = "40400001";
-        String LOG_ACTIVITY_ERROR = "40000002";
     }
 
     interface UNAUTHORIZED {
@@ -41,11 +40,8 @@ public interface ErrorCodes {
     }
 
     interface USER {
-        String USERNAME_EXISTS = "40004001";
         String USERNAME_ALREADY_EXISTS = "40004001";
-        String EMAIL_EXISTS = "40004002";
         String EMAIL_ALREADY_EXISTS = "40004002";
         String USER_NOT_FOUND = "40004003";
-        String DEPARTMENT_NOT_FOUND = "40004004";
     }
 }

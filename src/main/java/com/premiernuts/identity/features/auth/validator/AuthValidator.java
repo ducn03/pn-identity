@@ -2,6 +2,7 @@ package com.premiernuts.identity.features.auth.validator;
 
 import com.premiernuts.identity.core.exception.ErrorCodes;
 import com.premiernuts.identity.core.exception.PnException;
+import com.premiernuts.identity.core.utils.MessageHelper;
 import com.premiernuts.identity.core.utils.StringHelper;
 import com.premiernuts.identity.features.auth.dto.LoginRequestDTO;
 import com.premiernuts.identity.features.auth.dto.RefreshTokenRequestDTO;
@@ -20,10 +21,10 @@ public class AuthValidator {
 
         List<String> errors = new ArrayList<>();
         if (StringHelper.isBlank(request.getUsername())) {
-            errors.add("Tên đăng nhập không được để trống");
+            errors.add(MessageHelper.getMessage(ErrorCodes.VALIDATION.USERNAME_REQUIRED));
         }
         if (StringHelper.isBlank(request.getPassword())) {
-            errors.add("Mật khẩu không được để trống");
+            errors.add(MessageHelper.getMessage(ErrorCodes.VALIDATION.PASSWORD_REQUIRED));
         }
 
         if (!errors.isEmpty()) {

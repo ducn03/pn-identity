@@ -1,6 +1,7 @@
 package com.premiernuts.identity.features.user.mapper;
 
 import com.premiernuts.identity.core.constants.CommonConstants;
+import com.premiernuts.identity.core.enums.EEmploymentType;
 import com.premiernuts.identity.core.enums.EStatus;
 import com.premiernuts.identity.core.utils.PasswordHelper;
 import com.premiernuts.identity.core.utils.StringHelper;
@@ -13,8 +14,6 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class UserMapper {
-
-    private static final String DEFAULT_EMPLOYMENT_TYPE = "FULL_TIME";
 
     public UserDTO toDTO(User user, UserDetailContext context) {
         if (user == null) {
@@ -97,7 +96,7 @@ public class UserMapper {
         if (StringHelper.isNotBlank(request.getEmploymentType())) {
             user.setEmploymentType(StringHelper.toUpperCase(request.getEmploymentType()));
         } else {
-            user.setEmploymentType(DEFAULT_EMPLOYMENT_TYPE);
+            user.setEmploymentType(EEmploymentType.FULL_TIME.name());
         }
         if (StringHelper.isNotBlank(request.getResponsibilities())) {
             user.setResponsibilities(StringHelper.trim(request.getResponsibilities()));

@@ -8,7 +8,10 @@ import org.springframework.http.ResponseEntity;
 
 import java.util.List;
 
-public class ResponseUtils {
+public final class ResponseUtils {
+
+    private ResponseUtils() {
+    }
 
     public static <T> ResponseEntity<ResponseData<T>> toSuccess(T data) {
         ResponseData<T> responseData = new ResponseData<>();
@@ -35,10 +38,6 @@ public class ResponseUtils {
         return ResponseEntity.badRequest().body(responseData);
     }
 
-    public static ResponseEntity<ResponseData<Object>> unauthorized(String errorCode, String errorMessage) {
-        return unauthorized(errorCode, errorMessage, null);
-    }
-
     public static ResponseEntity<ResponseData<Object>> unauthorized(String errorCode, String errorMessage, List<String> errors) {
         ResponseData<Object> responseData = new ResponseData<>();
         responseData.setMeta(Meta.fail(errorCode, errorMessage, errors));
@@ -58,5 +57,12 @@ public class ResponseUtils {
         responseData.setMeta(Meta.fail(errorCode, errorMessage, null));
         responseData.setData(null);
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(responseData);
+    }
+
+    public static ResponseEntity<ResponseData<Object>> internalError(String errorCode, String errorMessage) {
+        ResponseData<Object> responseData = new ResponseData<>();
+        responseData.setMeta(Meta.fail(errorCode, errorMessage, null));
+        responseData.setData(null);
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(responseData);
     }
 }

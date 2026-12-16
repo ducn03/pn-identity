@@ -100,7 +100,7 @@ public class LogActivityAspect {
                 List<String> permissions = principal.getPermissions();
                 if (permissions != null) {
                     for (String reqPerm : requiredPermissions) {
-                        if (reqPerm != null && (permissions.contains("*") || permissions.contains(reqPerm))) {
+                        if (reqPerm != null && (permissions.contains(SecurityConstants.WILDCARD_PERMISSION) || permissions.contains(reqPerm))) {
                             hasPerm = true;
                             break;
                         }

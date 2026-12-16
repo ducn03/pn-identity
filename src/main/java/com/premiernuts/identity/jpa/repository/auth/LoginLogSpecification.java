@@ -1,4 +1,4 @@
-package com.premiernuts.identity.features.log.spec;
+package com.premiernuts.identity.jpa.repository.auth;
 
 import com.premiernuts.identity.core.utils.StringHelper;
 import com.premiernuts.identity.features.log.dto.LogSearchDTO;

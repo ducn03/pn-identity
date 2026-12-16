@@ -3,15 +3,11 @@ package com.premiernuts.identity.core.exception;
 import com.premiernuts.identity.core.dto.ResponseData;
 import com.premiernuts.identity.core.utils.MessageHelper;
 import com.premiernuts.identity.core.utils.ResponseUtils;
+import com.premiernuts.identity.core.utils.StringHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.FieldError;
-import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-
-import java.util.ArrayList;
-import java.util.List;
 
 @Slf4j
 @RestControllerAdvice
@@ -21,48 +17,35 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ResponseData<Object>> handlePnException(PnException ex) {
         log.error("PnException: [code={}] {}", ex.getErrorCode(), ex.getErrorMessage());
 
+        String code = ex.getErrorCode();
         String message = ex.getErrorMessage();
-        if (message == null || message.isBlank()) {
-            message = MessageHelper.getMessage(ex.getErrorCode());
+        if (StringHelper.isBlank(message)) {
+            message = MessageHelper.getMessage(code);
         }
 
-        if (ErrorCodes.UNAUTHORIZED.TOKEN_EXPIRED.equals(ex.getErrorCode()) ||
-            ErrorCodes.UNAUTHORIZED.UNAUTHORIZED.equals(ex.getErrorCode()) ||
-            ErrorCodes.UNAUTHORIZED.TOKEN_INVALID.equals(ex.getErrorCode())) {
-            return ResponseUtils.unauthorized(ex.getErrorCode(), message, ex.getErrors());
+        if (code != null && code.startsWith("401")) {
+            return ResponseUtils.unauthorized(code, message, ex.getErrors());
         }
 
-        if (ErrorCodes.FORBIDDEN.ACCESS_DENIED.equals(ex.getErrorCode()) ||
-            ErrorCodes.FORBIDDEN.ROLE_NOT_ALLOWED.equals(ex.getErrorCode())) {
-            return ResponseUtils.forbidden(ex.getErrorCode(), message);
+        if (code != null && code.startsWith("403")) {
+            return ResponseUtils.forbidden(code, message);
         }
 
-        if (ErrorCodes.COMMON.NOT_FOUND.equals(ex.getErrorCode()) ||
-            ErrorCodes.USER.USER_NOT_FOUND.equals(ex.getErrorCode())) {
-            return ResponseUtils.notFound(ex.getErrorCode(), message);
+        if ((code != null && code.startsWith("404")) || ErrorCodes.USER.USER_NOT_FOUND.equals(code)) {
+            return ResponseUtils.notFound(code, message);
         }
 
-        return ResponseUtils.fail(ex.getErrorCode(), message, ex.getErrors());
-    }
-
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ResponseData<Object>> handleValidationException(MethodArgumentNotValidException ex) {
-        List<String> errors = new ArrayList<>();
-        for (FieldError fieldError : ex.getBindingResult().getFieldErrors()) {
-            errors.add(fieldError.getField() + ": " + fieldError.getDefaultMessage());
+        if (code != null && code.startsWith("500")) {
+            return ResponseUtils.internalError(code, message);
         }
-        log.warn("Validation failed: {}", errors);
-        return ResponseUtils.fail(
-                ErrorCodes.VALIDATION.INVALID_INPUT,
-                MessageHelper.getMessage(ErrorCodes.VALIDATION.INVALID_INPUT),
-                errors
-        );
+
+        return ResponseUtils.fail(code, message, ex.getErrors());
     }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ResponseData<Object>> handleGeneralException(Exception ex) {
         log.error("Unhandled Exception: ", ex);
-        return ResponseUtils.fail(
+        return ResponseUtils.internalError(
                 ErrorCodes.COMMON.INTERNAL_SERVER_ERROR,
                 MessageHelper.getMessage(ErrorCodes.COMMON.INTERNAL_SERVER_ERROR)
         );

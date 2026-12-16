@@ -15,7 +15,7 @@ import com.premiernuts.identity.features.auth.dto.LoginResponseDTO;
 import com.premiernuts.identity.features.auth.dto.RefreshTokenRequestDTO;
 import com.premiernuts.identity.features.auth.service.AuthService;
 import com.premiernuts.identity.features.auth.service.LoginLogService;
-import com.premiernuts.identity.features.auth.service.TokenStorageService;
+import com.premiernuts.identity.security.token.TokenStorageService;
 import com.premiernuts.identity.jpa.domain.auth.Token;
 import com.premiernuts.identity.jpa.domain.role.Permission;
 import com.premiernuts.identity.jpa.domain.role.Role;

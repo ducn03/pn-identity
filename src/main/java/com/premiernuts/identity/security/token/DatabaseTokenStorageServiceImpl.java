@@ -1,8 +1,7 @@
-package com.premiernuts.identity.features.auth.service.impl;
+package com.premiernuts.identity.security.token;
 
 import com.premiernuts.identity.core.enums.EStatus;
 import com.premiernuts.identity.core.enums.ETokenType;
-import com.premiernuts.identity.features.auth.service.TokenStorageService;
 import com.premiernuts.identity.jpa.domain.auth.Token;
 import com.premiernuts.identity.jpa.repository.auth.TokenRepository;
 import lombok.RequiredArgsConstructor;

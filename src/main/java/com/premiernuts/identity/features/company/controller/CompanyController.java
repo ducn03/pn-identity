@@ -15,7 +15,6 @@ import com.premiernuts.identity.features.company.dto.OrgMemberDTO;
 import com.premiernuts.identity.features.company.dto.UpdateCompanyDTO;
 import com.premiernuts.identity.features.company.service.CompanyService;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -25,7 +24,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-@Slf4j
 @RestController
 @RequestMapping(CompanyEndpoints.BASE)
 @RequiredArgsConstructor

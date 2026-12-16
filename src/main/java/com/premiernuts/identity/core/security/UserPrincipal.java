@@ -1,5 +1,6 @@
 package com.premiernuts.identity.core.security;
 
+import com.premiernuts.identity.core.constants.SecurityConstants;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -39,6 +40,6 @@ public class UserPrincipal {
         if (this.permissions == null || permission == null) {
             return false;
         }
-        return this.permissions.contains("*") || this.permissions.contains(permission);
+        return this.permissions.contains(SecurityConstants.WILDCARD_PERMISSION) || this.permissions.contains(permission);
     }
 }

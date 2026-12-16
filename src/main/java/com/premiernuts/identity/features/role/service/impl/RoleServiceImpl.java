@@ -18,7 +18,6 @@ import com.premiernuts.identity.jpa.repository.role.RolePermissionRepository;
 import com.premiernuts.identity.jpa.repository.role.RoleRepository;
 import com.premiernuts.identity.jpa.repository.user.UserRepository;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -32,7 +31,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class RoleServiceImpl implements RoleService {
@@ -114,8 +112,8 @@ public class RoleServiceImpl implements RoleService {
             permsToAssign = permissionRepository.findAllById(uniqueIds);
         }
 
-        // Validate nghiệp vụ phân quyền và cấp bậc (Item 6, 7, 9)
-        roleValidator.validateRolePermissionUpdate(principal, targetRole, actorLevel, permsToAssign);
+        // Validate nghiệp vụ phân quyền và cấp bậc
+        roleValidator.validateRolePermissionUpdate(principal, targetRole, actorLevel);
 
         // Xóa phân quyền cũ của Role template này
         rolePermissionRepository.deleteAllByRoleId(roleId);

@@ -19,7 +19,6 @@ import com.premiernuts.identity.features.user.dto.UserSearchDTO;
 import com.premiernuts.identity.features.user.service.UserService;
 import com.premiernuts.identity.features.user.validator.UserValidator;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -37,7 +36,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-@Slf4j
 @RestController
 @RequestMapping(UserEndpoints.BASE)
 @RequiredArgsConstructor

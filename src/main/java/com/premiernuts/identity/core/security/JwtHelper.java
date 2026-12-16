@@ -1,5 +1,8 @@
 package com.premiernuts.identity.core.security;
 
+import com.premiernuts.identity.core.constants.SecurityConstants;
+import com.premiernuts.identity.core.enums.ETokenType;
+import com.premiernuts.identity.core.utils.DateTimeHelper;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
@@ -10,6 +13,7 @@ import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
 import java.util.Date;
 import java.util.List;
 
@@ -22,7 +26,7 @@ public class JwtHelper {
     private final long refreshTokenExpirationMs;
 
     public JwtHelper(
-            @Value("${pn.jwt.secret-key:PremierNutsSecretKeyForJWTAuth2026SecureKeyWithAtLeast256BitsLong!}") String secretKey,
+            @Value("${pn.jwt.secret-key}") String secretKey,
             @Value("${pn.jwt.access-token-expiration:86400000}") long accessTokenExpirationMs,
             @Value("${pn.jwt.refresh-token-expiration:604800000}") long refreshTokenExpirationMs
     ) {
@@ -31,37 +35,33 @@ public class JwtHelper {
         this.refreshTokenExpirationMs = refreshTokenExpirationMs;
     }
 
-    public String generateAccessToken(Long userId, String username, Long companyId, List<String> roles) {
-        return generateAccessToken(userId, username, companyId, roles, java.util.Collections.emptyList());
-    }
-
     public String generateAccessToken(Long userId, String username, Long companyId, List<String> roles, List<String> permissions) {
-        Date now = new Date();
-        Date expiryDate = new Date(now.getTime() + accessTokenExpirationMs);
+        Instant now = DateTimeHelper.now();
+        Instant expiry = now.plusMillis(accessTokenExpirationMs);
 
         return Jwts.builder()
                 .subject(username)
-                .claim("userId", userId)
-                .claim("companyId", companyId)
-                .claim("roles", roles)
-                .claim("permissions", permissions)
-                .claim("type", "ACCESS")
-                .issuedAt(now)
-                .expiration(expiryDate)
+                .claim(SecurityConstants.CLAIM_USER_ID, userId)
+                .claim(SecurityConstants.CLAIM_COMPANY_ID, companyId)
+                .claim(SecurityConstants.CLAIM_ROLES, roles)
+                .claim(SecurityConstants.CLAIM_PERMISSIONS, permissions)
+                .claim(SecurityConstants.CLAIM_TYPE, ETokenType.ACCESS.name())
+                .issuedAt(Date.from(now))
+                .expiration(Date.from(expiry))
                 .signWith(signingKey)
                 .compact();
     }
 
     public String generateRefreshToken(Long userId, String username) {
-        Date now = new Date();
-        Date expiryDate = new Date(now.getTime() + refreshTokenExpirationMs);
+        Instant now = DateTimeHelper.now();
+        Instant expiry = now.plusMillis(refreshTokenExpirationMs);
 
         return Jwts.builder()
                 .subject(username)
-                .claim("userId", userId)
-                .claim("type", "REFRESH")
-                .issuedAt(now)
-                .expiration(expiryDate)
+                .claim(SecurityConstants.CLAIM_USER_ID, userId)
+                .claim(SecurityConstants.CLAIM_TYPE, ETokenType.REFRESH.name())
+                .issuedAt(Date.from(now))
+                .expiration(Date.from(expiry))
                 .signWith(signingKey)
                 .compact();
     }
@@ -89,53 +89,19 @@ public class JwtHelper {
     @SuppressWarnings("unchecked")
     public UserPrincipal extractPrincipal(String token) {
         Claims claims = extractClaims(token);
-        Number userIdNum = claims.get("userId", Number.class);
+        Number userIdNum = claims.get(SecurityConstants.CLAIM_USER_ID, Number.class);
         Long userId = null;
         if (userIdNum != null) {
             userId = userIdNum.longValue();
         }
         String username = claims.getSubject();
-        Number companyIdNum = claims.get("companyId", Number.class);
+        Number companyIdNum = claims.get(SecurityConstants.CLAIM_COMPANY_ID, Number.class);
         Long companyId = null;
         if (companyIdNum != null) {
             companyId = companyIdNum.longValue();
         }
-        List<String> roles = claims.get("roles", List.class);
-        List<String> permissions = claims.get("permissions", List.class);
+        List<String> roles = claims.get(SecurityConstants.CLAIM_ROLES, List.class);
+        List<String> permissions = claims.get(SecurityConstants.CLAIM_PERMISSIONS, List.class);
         return new UserPrincipal(userId, username, companyId, roles, permissions);
-    }
-
-    public Long extractUserId(String token) {
-        Claims claims = extractClaims(token);
-        Number userIdNum = claims.get("userId", Number.class);
-        if (userIdNum != null) {
-            return userIdNum.longValue();
-        }
-        return null;
-    }
-
-    public String extractUsername(String token) {
-        return extractClaims(token).getSubject();
-    }
-
-    public Long extractCompanyId(String token) {
-        Claims claims = extractClaims(token);
-        Number companyIdNum = claims.get("companyId", Number.class);
-        if (companyIdNum != null) {
-            return companyIdNum.longValue();
-        }
-        return null;
-    }
-
-    @SuppressWarnings("unchecked")
-    public List<String> extractRoles(String token) {
-        Claims claims = extractClaims(token);
-        return claims.get("roles", List.class);
-    }
-
-    @SuppressWarnings("unchecked")
-    public List<String> extractPermissions(String token) {
-        Claims claims = extractClaims(token);
-        return claims.get("permissions", List.class);
     }
 }

@@ -1,5 +1,6 @@
 package com.premiernuts.identity.jpa.domain.role;
 
+import com.premiernuts.identity.core.constants.SecurityConstants;
 import com.premiernuts.identity.jpa.domain.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -26,7 +27,7 @@ public class Role extends BaseEntity {
     private String description;
 
     @Column(name = "level", nullable = false)
-    private Integer level = 99;
+    private Integer level = SecurityConstants.DEFAULT_ROLE_LEVEL;
 
     /**
      * Quy tắc phân cấp vai trò (Level Hierarchy):

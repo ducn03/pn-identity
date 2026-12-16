@@ -1,5 +1,6 @@
 package com.premiernuts.identity.features.company.service.impl;
 
+import com.premiernuts.identity.core.enums.EEmploymentType;
 import com.premiernuts.identity.core.enums.EStatus;
 import com.premiernuts.identity.core.exception.ErrorCodes;
 import com.premiernuts.identity.core.exception.PnException;
@@ -24,7 +25,6 @@ import com.premiernuts.identity.jpa.repository.company.DepartmentRepository;
 import com.premiernuts.identity.jpa.repository.role.RoleRepository;
 import com.premiernuts.identity.jpa.repository.user.UserRepository;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -34,12 +34,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class CompanyServiceImpl implements CompanyService {
-
-    private static final String EMPLOYMENT_TYPE_SYSTEM = "SYSTEM";
 
     private final CompanyRepository companyRepository;
     private final DepartmentRepository departmentRepository;
@@ -140,7 +137,7 @@ public class CompanyServiceImpl implements CompanyService {
 
         List<OrgMemberDTO> result = new ArrayList<>();
         for (User u : activeUsers) {
-            if (EMPLOYMENT_TYPE_SYSTEM.equalsIgnoreCase(u.getEmploymentType())) {
+            if (EEmploymentType.SYSTEM.name().equalsIgnoreCase(u.getEmploymentType())) {
                 continue;
             }
             Department dept = null;

@@ -1,5 +1,7 @@
 package com.premiernuts.identity.core.enums;
 
+import com.premiernuts.identity.core.utils.StringHelper;
+
 import java.util.Set;
 
 public enum EPermission {
@@ -57,7 +59,12 @@ public enum EPermission {
 
     // Phân hệ Thu Mua & Nhà Cung Cấp (PROCUREMENT)
     PROCUREMENT_VIEW,
-    PROCUREMENT_MANAGE;
+    PROCUREMENT_MANAGE,
+
+    // Phân hệ Quản Lý Công Việc & Ticket (TICKET)
+    TASK_VIEW,
+    TASK_CREATE,
+    TASK_MANAGE;
 
     private static final Set<String> SYSTEM_PERMISSIONS = Set.of(
             Names.DASHBOARD_VIEW,
@@ -66,10 +73,10 @@ public enum EPermission {
     );
 
     public static boolean isSystemPermission(String code) {
-        if (code == null) {
+        if (StringHelper.isBlank(code)) {
             return false;
         }
-        return SYSTEM_PERMISSIONS.contains(code.toUpperCase());
+        return SYSTEM_PERMISSIONS.contains(StringHelper.toUpperCase(code));
     }
 
     public static final class Names {
@@ -119,5 +126,9 @@ public enum EPermission {
 
         public static final String PROCUREMENT_VIEW = "PROCUREMENT_VIEW";
         public static final String PROCUREMENT_MANAGE = "PROCUREMENT_MANAGE";
+
+        public static final String TASK_VIEW = "TASK_VIEW";
+        public static final String TASK_CREATE = "TASK_CREATE";
+        public static final String TASK_MANAGE = "TASK_MANAGE";
     }
 }

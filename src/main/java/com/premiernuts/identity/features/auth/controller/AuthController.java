@@ -14,7 +14,6 @@ import com.premiernuts.identity.features.auth.service.AuthService;
 import com.premiernuts.identity.features.auth.validator.AuthValidator;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import com.premiernuts.identity.core.utils.StringHelper;
@@ -24,7 +23,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@Slf4j
 @RestController
 @RequestMapping(AuthEndpoints.BASE)
 @RequiredArgsConstructor

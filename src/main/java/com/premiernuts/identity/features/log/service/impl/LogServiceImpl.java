@@ -6,16 +6,14 @@ import com.premiernuts.identity.features.log.mapper.LogMapper;
 import com.premiernuts.identity.features.log.service.LogService;
 import com.premiernuts.identity.jpa.domain.auth.LoginLog;
 import com.premiernuts.identity.jpa.repository.auth.LoginLogRepository;
-import com.premiernuts.identity.features.log.spec.LoginLogSpecification;
+import com.premiernuts.identity.jpa.repository.auth.LoginLogSpecification;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class LogServiceImpl implements LogService {

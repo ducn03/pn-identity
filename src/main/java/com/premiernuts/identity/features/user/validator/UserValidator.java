@@ -13,7 +13,6 @@ import com.premiernuts.identity.features.user.dto.UpdateStatusDTO;
 import com.premiernuts.identity.features.user.dto.UpdateUserDTO;
 import com.premiernuts.identity.jpa.domain.role.Permission;
 import com.premiernuts.identity.jpa.domain.role.Role;
-import com.premiernuts.identity.jpa.domain.user.User;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -126,7 +125,7 @@ public class UserValidator {
             valid = true;
         } else if (EStatus.DELETED.name().equals(status)) {
             valid = true;
-        } else if ("LOCKED".equals(status)) {
+        } else if (EStatus.LOCKED.name().equals(status)) {
             valid = true;
         }
 
@@ -156,7 +155,6 @@ public class UserValidator {
     public void validateUserModification(
             UserPrincipal actor,
             Integer actorLevel,
-            User targetUser,
             Role targetUserRole
     ) {
         if (actor == null) {

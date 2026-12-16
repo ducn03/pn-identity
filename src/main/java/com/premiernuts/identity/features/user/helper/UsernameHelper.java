@@ -1,7 +1,8 @@
-package com.premiernuts.identity.core.utils;
+package com.premiernuts.identity.features.user.helper;
 
 import com.premiernuts.identity.core.exception.ErrorCodes;
 import com.premiernuts.identity.core.exception.PnException;
+import com.premiernuts.identity.core.utils.StringHelper;
 import com.premiernuts.identity.jpa.repository.user.UserRepository;
 
 import java.text.Normalizer;
@@ -35,7 +36,7 @@ public final class UsernameHelper {
             throw new PnException(ErrorCodes.VALIDATION.FULL_NAME_REQUIRED);
         }
 
-        String trimmed = fullName.trim();
+        String trimmed = StringHelper.trim(fullName);
         String[] words = trimmed.split("\\s+");
         if (words.length < 2) {
             throw new PnException(ErrorCodes.VALIDATION.FULL_NAME_MIN_WORDS);
@@ -44,8 +45,8 @@ public final class UsernameHelper {
         String firstWord = words[0];
         String lastWord = words[words.length - 1];
 
-        String firstWordClean = removeAccents(firstWord).toLowerCase().replaceAll("[^a-z0-9]", "");
-        String lastWordClean = removeAccents(lastWord).toLowerCase().replaceAll("[^a-z0-9]", "");
+        String firstWordClean = StringHelper.toLowerCase(removeAccents(firstWord)).replaceAll("[^a-z0-9]", "");
+        String lastWordClean = StringHelper.toLowerCase(removeAccents(lastWord)).replaceAll("[^a-z0-9]", "");
 
         boolean isVietnamese = words.length >= 3
                 || VIETNAMESE_SURNAMES.contains(firstWordClean)

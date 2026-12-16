@@ -1,4 +1,4 @@
-package com.premiernuts.identity.features.auth.service;
+package com.premiernuts.identity.security.token;
 
 import com.premiernuts.identity.jpa.domain.auth.Token;
 

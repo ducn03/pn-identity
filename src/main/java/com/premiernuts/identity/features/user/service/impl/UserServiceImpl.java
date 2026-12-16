@@ -8,8 +8,8 @@ import com.premiernuts.identity.core.security.UserContext;
 import com.premiernuts.identity.core.security.UserPrincipal;
 import com.premiernuts.identity.core.utils.PasswordHelper;
 import com.premiernuts.identity.core.utils.StringHelper;
-import com.premiernuts.identity.core.utils.UsernameHelper;
-import com.premiernuts.identity.features.auth.service.TokenStorageService;
+import com.premiernuts.identity.features.user.helper.UsernameHelper;
+import com.premiernuts.identity.security.token.TokenStorageService;
 import com.premiernuts.identity.features.user.dto.ChangePasswordDTO;
 import com.premiernuts.identity.features.user.dto.CreateUserDTO;
 import com.premiernuts.identity.features.user.dto.UpdateStatusDTO;
@@ -32,7 +32,7 @@ import com.premiernuts.identity.jpa.repository.role.RolePermissionRepository;
 import com.premiernuts.identity.jpa.repository.role.RoleRepository;
 import com.premiernuts.identity.jpa.repository.user.UserPermissionRepository;
 import com.premiernuts.identity.jpa.repository.user.UserRepository;
-import com.premiernuts.identity.features.user.spec.UserSpecification;
+import com.premiernuts.identity.jpa.repository.user.UserSpecification;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -328,12 +328,17 @@ public class UserServiceImpl implements UserService {
         user.setRoleId(selectedRoleId);
         user = userRepository.save(user);
 
-        // Lưu permissions trực tiếp vào T_USER_PERMISSION
+        // Lưu permissions trực tiếp vào T_USER_PERMISSION (ghi nhận assignedBy)
+        Long assignedBy = null;
+        if (principal != null) {
+            assignedBy = principal.getUserId();
+        }
         if (request.getPermissionIds() != null && !request.getPermissionIds().isEmpty()) {
             for (Long pId : request.getPermissionIds()) {
                 UserPermission up = new UserPermission();
                 up.setUserId(user.getId());
                 up.setPermissionId(pId);
+                up.setAssignedBy(assignedBy);
                 userPermissionRepository.save(up);
             }
         } else if (selectedRoleId != null) {
@@ -342,6 +347,7 @@ public class UserServiceImpl implements UserService {
                 UserPermission up = new UserPermission();
                 up.setUserId(user.getId());
                 up.setPermissionId(rp.getPermissionId());
+                up.setAssignedBy(assignedBy);
                 userPermissionRepository.save(up);
             }
         }
@@ -369,7 +375,7 @@ public class UserServiceImpl implements UserService {
                 curRole = curRoleOpt.get();
             }
         }
-        userValidator.validateUserModification(principal, actorLevel, user, curRole);
+        userValidator.validateUserModification(principal, actorLevel, curRole);
 
         // Chỉ cho phép Admin sửa username
         if (StringHelper.isNotBlank(request.getUsername())) {
@@ -421,8 +427,12 @@ public class UserServiceImpl implements UserService {
         }
         user = userRepository.save(user);
 
-        // Cập nhật T_USER_PERMISSION nếu có truyền danh sách mới
+        // Cập nhật T_USER_PERMISSION nếu có truyền danh sách mới (ghi nhận assignedBy)
         if (request.getPermissionIds() != null) {
+            Long assignedBy = null;
+            if (principal != null) {
+                assignedBy = principal.getUserId();
+            }
             userPermissionRepository.deleteAllByUserId(user.getId());
             userPermissionRepository.flush();
             Set<Long> uniquePermIds = new LinkedHashSet<>(request.getPermissionIds());
@@ -430,6 +440,7 @@ public class UserServiceImpl implements UserService {
                 UserPermission up = new UserPermission();
                 up.setUserId(user.getId());
                 up.setPermissionId(pId);
+                up.setAssignedBy(assignedBy);
                 userPermissionRepository.save(up);
             }
             userPermissionRepository.flush();
@@ -457,7 +468,7 @@ public class UserServiceImpl implements UserService {
                 curRole = rOpt.get();
             }
         }
-        userValidator.validateUserModification(principal, actorLevel, user, curRole);
+        userValidator.validateUserModification(principal, actorLevel, curRole);
 
         user.setStatus(StringHelper.toUpperCase(request.getStatus()));
         userRepository.save(user);
@@ -489,34 +500,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    @Transactional
-    public void resetPassword(Long id, String newPassword) {
-        Optional<User> userOpt = userRepository.findById(id);
-        if (userOpt.isEmpty()) {
-            throw new PnException(ErrorCodes.USER.USER_NOT_FOUND);
-        }
-        User user = userOpt.get();
-
-        UserPrincipal principal = UserContext.get();
-        Integer actorLevel = userRepository.resolveActorLevel(principal);
-
-        Role curRole = null;
-        if (user.getRoleId() != null) {
-            Optional<Role> rOpt = roleRepository.findById(user.getRoleId());
-            if (rOpt.isPresent()) {
-                curRole = rOpt.get();
-            }
-        }
-        userValidator.validateUserModification(principal, actorLevel, user, curRole);
-
-        user.setPasswordHash(PasswordHelper.hash(newPassword));
-        userRepository.save(user);
-
-        tokenStorageService.revokeAllUserTokens(user.getId());
-        log.info("Admin reset password for user: {}", user.getUsername());
-    }
-
-    @Override
+    @Transactional(readOnly = true)
     public String generateUsername(String fullName) {
         return UsernameHelper.generateUniqueUsername(fullName, userRepository);
     }
