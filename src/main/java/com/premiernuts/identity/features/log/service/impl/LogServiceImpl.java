@@ -10,7 +10,6 @@ import com.premiernuts.identity.jpa.repository.auth.LoginLogSpecification;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,8 +23,7 @@ public class LogServiceImpl implements LogService {
     @Override
     @Transactional(readOnly = true)
     public Page<LoginLogDTO> getLoginLogs(LogSearchDTO searchDTO, Pageable pageable) {
-        Specification<LoginLog> spec = LoginLogSpecification.filter(searchDTO);
-        Page<LoginLog> page = loginLogRepository.findAll(spec, pageable);
+        Page<LoginLog> page = loginLogRepository.findAll(LoginLogSpecification.filter(searchDTO), pageable);
         return page.map(logMapper::toDTO);
     }
 }
